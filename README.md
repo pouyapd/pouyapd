@@ -44,7 +44,7 @@ FastAPI · LangChain · SQLite FTS5 or PostgreSQL + pgvector · Alembic · React
 
 Evidence-level evaluation credits a retriever only when it ranks the passage that supports the answer, judged against human evidence annotations. When several annotators marked evidence, the choice of how to combine them into one reference is part of the measurement. TrustRAG measures how much that choice matters.
 
-- **Follow-up study (November 2026; manuscript in preparation, not yet submitted).** 3,475 questions from QASPER and Natural Questions. Every chunk of the gold document is ranked by up to eleven localisers (BM25, bi-encoders, ColBERT and cross-encoders) and then rescored under first-annotator, union, plurality, agreement, official and random single-annotator references.
+- **Follow-up study (November 2026; manuscript submitted, not yet peer reviewed).** 3,475 questions from QASPER and Natural Questions. Every chunk of the gold document is ranked by up to eleven localisers (BM25, bi-encoders, ColBERT and cross-encoders) and then rescored under first-annotator, union, plurality, agreement, official and random single-annotator references.
   - Moving from the first annotator to the union raises rank-1 localisation by 4–9 points for every model.
   - A random-gold control shows the gain is mostly real evidence (1.7–9.3× the gain from random extra chunks).
   - A single-annotator reference compresses the differences between neural models and BM25.
