@@ -100,6 +100,10 @@ The same approach on real pedestrian trajectories (ETH dataset, 719 trajectories
 </tr>
 </table>
 
+## Academic service
+
+- **Journal reviewer, *Information Processing & Management* (Elsevier).** One peer review, recorded in my [ORCID record](https://orcid.org/0009-0000-6875-6275) on 30 November 2026. The journal is in the first quartile (Q1) of each of its subject categories in SJR 2025 ([SCImago](https://www.scimagojr.com/journalsearch.php?q=12689&tip=sid)).
+
 ## Tools I use in these projects
 
 - **LLM and retrieval:** Hugging Face Transformers · PEFT/LoRA · sentence-transformers · BM25 · cross-encoder rerankers · NLI verification · LangChain · Ollama · WebLLM · ONNX Runtime · ChromaDB · pgvector
