@@ -76,7 +76,7 @@ Black-box evaluation of five pretrained neural trajectory predictors for a smart
 
 **[SafeNav-RL](https://github.com/pouyapd/SafeNav-RL)** · simulation
 
-PPO navigation agents with a discrete-time control-barrier-function speed filter, its proof and stated assumptions, and a seeded multi-seed benchmark. With the filter on there were **no collisions in 3,600 simulated test episodes**; the cost is deadlock (expert success 94.6 % → 65.0 % when the filter is added). Training with the filter did not clearly help: 76.4 % vs 70.0 % with sampled actions, with overlapping intervals.
+PPO navigation agents behind a discrete-time control-barrier-function speed filter. The filter removed every collision (**3,600 simulated test episodes**), but the robot deadlocks in front of obstacles, by two mechanisms that depend on training. A planning-level recovery layer, with the filter unchanged, raised expert success from 39–46 % to about **85 %**. In two layouts outside the training distribution this gain held, but success fell to 63–74 %, and a classical planner with the exact map did better. A PPO-Lagrangian baseline, in one untuned configuration, did not replace the filter. [Project page](https://pouyapd.github.io/SafeNav-RL/); manuscript not peer reviewed.
 
 </td>
 </tr>
