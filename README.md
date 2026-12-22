@@ -10,15 +10,20 @@
   <a href="https://doi.org/10.5281/zenodo.19513187"><img alt="Preprint DOI" src="https://img.shields.io/badge/preprint-10.5281%2Fzenodo.19513187-1d3461?style=flat-square"></a>
 </p>
 
-**Applied AI / ML Engineer · RAG & LLM systems · trustworthy AI evaluation.** I build machine-learning and LLM applications in Python and test whether their output can be trusted: where they fail, why, and what a change really improves on held-out data. My code comes with tests, CI and stated limits.
+**Applied AI / ML Engineer · Trustworthy AI, RAG & LLM evaluation.** I build AI systems and test when their outputs can be trusted: where they fail, why they fail, and whether a change really helps on held-out data. I apply this to RAG and LLM applications, where answers should be traceable to supporting evidence, and to robot navigation, where the output of a learned model must be safe to act on. My code comes with tests, CI and stated limits.
 
-**MSc in Computer Engineering (Artificial Intelligence curriculum), University of Genoa, July 2026.** My MSc thesis research was carried out in collaboration with **CNR-IEIIT** within the EU Horizon Europe project [REXASI-PRO](https://cordis.europa.eu/project/id/101070028), on the reliability of neural trajectory predictors for smart-wheelchair navigation.
+**MSc in Computer Engineering (Artificial Intelligence curriculum), University of Genoa, July 2026.** My MSc thesis research was carried out in collaboration with **CNR-IEIIT** within the EU Horizon Europe project [REXASI-PRO](https://cordis.europa.eu/project/id/101070028). I evaluated five pretrained neural trajectory predictors for smart-wheelchair navigation, analysed where they fail, and described the failure regions as interpretable rules that could support safer decisions.
 
-**What I work with:** RAG pipelines (hybrid retrieval, reranking, citation checks) · LLM evaluation and fine-tuning (LoRA) · Python backends with FastAPI and PostgreSQL + pgvector · model evaluation with held-out test sets and confidence intervals · failure analysis of learned components in robotics.
+**One focus, four areas:**
 
-I am looking for Applied AI / ML engineering roles in Europe, especially Germany.
+- **Trustworthy AI and evaluation:** model reliability, failure analysis, held-out and pre-registered tests, statistical testing and confidence intervals.
+- **RAG and LLM systems:** hybrid retrieval and reranking, citation grounding, checks of each answer statement against its sources, LoRA fine-tuning compared with the base model ([GroundedAI](https://github.com/pouyapd/GroundedAI), [TrustRAG](https://github.com/pouyapd/TrustRAG)).
+- **AI engineering:** Python, FastAPI, PostgreSQL + pgvector, automated testing and CI/CD.
+- **Safe autonomous systems:** black-box evaluation of neural trajectory predictors, interpretable failure rules, and reinforcement learning behind a safety filter, in offline evaluation and simulation ([SafeTraj-Experiments](https://github.com/pouyapd/SafeTraj-Experiments), [SafeNav-RL](https://github.com/pouyapd/SafeNav-RL)).
 
-## Applied AI: RAG and LLM systems
+## Reliable RAG and LLM systems
+
+Can a reader check where each answer comes from, and does the evaluation measure what it claims to measure?
 
 ### [GroundedAI](https://github.com/pouyapd/GroundedAI): evidence-grounded document question answering
 
@@ -47,17 +52,17 @@ A complete document question-answering application, from PDF upload to a checked
 Evidence-level evaluation credits a retriever only when it ranks the passage that supports the answer, judged against human evidence annotations. When several annotators marked evidence, the choice of how to combine them into one reference is part of the measurement. TrustRAG measures how much that choice matters.
 
 - **Follow-up study (November 2026; manuscript submitted, not yet peer reviewed).** 3,475 questions from QASPER and Natural Questions. Every chunk of the gold document is ranked by up to eleven localisers (BM25, bi-encoders, ColBERT and cross-encoders) and then rescored under first-annotator, union, plurality, agreement, official and random single-annotator references.
-  - Moving from the first annotator to the union raises rank-1 localisation by 4–9 points for every model.
-  - A random-gold control shows the gain is mostly real evidence (1.7–9.3× the gain from random extra chunks).
+  - Moving from the first annotator to the union raises rank-1 localisation by 4.2–9.1 points for every model.
+  - Random-gold controls show that the gain is not chance or proximity alone: it is 1.7–9.3× the gain from uniform random chunks and 1.7–5.3× the gain from random chunks at the same distance.
   - A single-annotator reference compresses the differences between neural models and BM25.
   - 8–18% of a model's rank-1 "misses" are passages another annotator marked as evidence.
 - **Earlier study (tag v1.1.0, September 2026):** seven localisers on 590 questions, a failure-attribution check against 200 author-labelled QASPER units (accuracy 0.700 vs 0.600), and a withdrawn BM25 result kept on record. *Language Resources and Evaluation* desk-rejected that manuscript in November 2026, without peer review.
 
-Exact McNemar with Holm correction, cluster bootstrap, permutation tests, power analysis, Krippendorff's α. 228 reported values were re-derived independently, and the analyses re-run from released text-free per-question files. All runs are CPU-only with small to mid-size models. The one human adjudication was done by me alone, with no second annotator. Software and annotation data on Zenodo: [10.5281/zenodo.22879358](https://doi.org/10.5281/zenodo.22879358), [10.5281/zenodo.22879569](https://doi.org/10.5281/zenodo.22879569).
+Cluster-level permutation tests with Holm correction (exact McNemar as a secondary test), cluster bootstrap intervals, power analysis, Krippendorff's α. 228 reported metric values were re-derived independently, and the analyses re-run from released text-free per-question files. All runs are CPU-only with small to mid-size models. The one human adjudication was done by me alone, with no second annotator. Software and annotation data on Zenodo: [10.5281/zenodo.22879358](https://doi.org/10.5281/zenodo.22879358), [10.5281/zenodo.22879569](https://doi.org/10.5281/zenodo.22879569).
 
-## Trustworthy AI for robotics and autonomous systems
+## Safety-aware autonomous systems
 
-Each card links to its repository; the images are real outputs of those projects. All robot results are from offline evaluation or simulation, not from a physical robot.
+The same questions for learned components in robot navigation: where do they fail, and can the system stay safe when they do? Each card links to its repository; the images are real outputs of those projects. All robot results are from offline evaluation or simulation, not from a physical robot.
 
 <table>
 <tr>
@@ -119,6 +124,6 @@ The same approach on real pedestrian trajectories (ETH dataset, 719 trajectories
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/pouya-bathaei-pourmand-021654325/) · pouyapd68@gmail.com · Genoa, Italy, open to relocation in Europe
+[LinkedIn](https://www.linkedin.com/in/pouya-bathaei-pourmand-021654325/) · pouyapd68@gmail.com · Genoa, Italy · open to relocation
 
 <sub>The banner's project map is a diagram of the repositories above; its motion is CSS-only, and a still version is shown when your system asks for reduced motion. The project images are figures and screenshots from those repositories, the SafeNav-RL animation replays its stored benchmark trajectories, and the GroundedAI animation is a recording of its live demo made by <a href="tools/record_groundedai_demo.py"><code>tools/record_groundedai_demo.py</code></a>. All are framed by <a href="tools/make_profile_v2_assets.py"><code>tools/make_profile_v2_assets.py</code></a>.</sub>
