@@ -18,6 +18,9 @@ Assets of the animated profile design (assets/v2/):
                           the other cards; cards/groundedai.png is the answer frame, for reduced
                           motion. `--only groundedai` rebuilds just these two cards; `--only banner`
                           rebuilds just the two banner files.
+    cards/docstress.png   the DocStress overview with its precomputed sample run, as taken by the
+                          end-to-end check of the browser demo (GroundedAI/docs/docstress/
+                          screenshots/overview.png). `--only docstress` rebuilds just this card.
 
 Only files in pouyapd/assets/v2/ are written; the project repositories are read, never changed.
 Run from the folder that contains the repositories:
@@ -342,6 +345,12 @@ def groundedai_cards() -> None:
     framed(OUT / "source" / "groundedai-demo.png", OUT / "cards" / "groundedai.png", demo_source, width=1004)
 
 
+def docstress_card() -> None:
+    framed(ROOT / "GroundedAI" / "docs" / "docstress" / "screenshots" / "overview.png",
+           OUT / "cards" / "docstress.png",
+           "Source: DocStress browser demo · precomputed sample run of a synthetic suite")
+
+
 def main() -> int:
     (OUT / "cards").mkdir(parents=True, exist_ok=True)
     if sys.argv[1:] == ["--only", "banner"]:
@@ -349,6 +358,11 @@ def main() -> int:
         (OUT / "banner-static.svg").write_text(banner_svg(animated=False), encoding="utf-8")
         for p in (OUT / "banner.svg", OUT / "banner-static.svg"):
             print(f"{p.relative_to(OUT.parent.parent).as_posix():45s} {p.stat().st_size / 1024:7.1f} KB")
+        return 0
+    if sys.argv[1:] == ["--only", "docstress"]:
+        docstress_card()
+        p = OUT / "cards" / "docstress.png"
+        print(f"{p.relative_to(OUT.parent.parent).as_posix():45s} {p.stat().st_size / 1024:7.1f} KB")
         return 0
     if sys.argv[1:] == ["--only", "groundedai"]:
         groundedai_cards()
@@ -370,6 +384,7 @@ def main() -> int:
            "Source: TrustRAG · docs/figures/pipeline_evaluation.png")
     safenav_replay(OUT / "cards" / "safenav-rl.gif")
     groundedai_cards()
+    docstress_card()
     for p in sorted(OUT.rglob("*.*")):
         print(f"{p.relative_to(OUT.parent.parent).as_posix():45s} {p.stat().st_size / 1024:7.1f} KB")
     return 0
