@@ -2,7 +2,8 @@
 Check that every relative link, image and anchor in README.md resolves inside this repository.
 
 Standard library only and no network access, so the check is fast and does not fail because
-an external site is slow. External URLs are not checked.
+an external site is slow. External URLs are not checked, except the full addresses of files in
+this repository, which are treated like relative links.
 
     python tools/check_readme.py            # exit code 1 if anything is missing
 """
@@ -14,6 +15,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
+OWN_FILES = re.compile(r"^https://github\.com/pouyapd/pouyapd/(?:blob|raw)/main/")
 
 
 def slug(heading: str) -> str:
@@ -45,7 +47,7 @@ def targets(markdown: str) -> list:
     found = re.findall(r"!?\[[^\]]*\]\(([^)\s]+)\)", text)
     found += re.findall(r'(?:src|href)="([^"]+)"', text)
     found += [s.split()[0] for s in re.findall(r'srcset="([^"]+)"', text)]
-    return found
+    return [OWN_FILES.sub("", target) for target in found]
 
 
 def check(readme: Path) -> list:
@@ -56,7 +58,6 @@ def check(readme: Path) -> list:
         if target.startswith(("http://", "https://", "mailto:")):
             continue
         path, _, fragment = target.partition("#")
-        path = path.partition("?")[0]           # GitHub options such as ?raw=true
         if not path:
             if fragment and fragment not in own:
                 problems.append(f"missing anchor: #{fragment}")

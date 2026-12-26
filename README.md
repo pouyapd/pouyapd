@@ -17,7 +17,7 @@
 <br>
 <b>DocStress | Stress-testing document question-answering systems</b>
 <br>
-<a href="https://pouyapd.github.io/DocStress/"><b>Open the live demo</b></a> · <a href="https://github.com/pouyapd/DocStress">Repository</a> · <a href="assets/v2/showcase/docstress-showcase.mp4?raw=true">Download&nbsp;video&nbsp;(1080p&nbsp;MP4)</a>
+<a href="https://pouyapd.github.io/DocStress/"><b>Open the live demo</b></a> · <a href="https://github.com/pouyapd/DocStress">Repository</a> · <a href="https://github.com/pouyapd/pouyapd/raw/main/assets/v2/showcase/docstress-showcase.mp4">Download&nbsp;video&nbsp;(1080p&nbsp;MP4)</a>
 <br>
 <sub>A real run from the live app, sped up: 208 tests on fictional documents. The system that fails here is the built-in naive baseline.</sub>
 </p>
