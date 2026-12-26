@@ -19,7 +19,7 @@ Assets of the animated profile design (assets/v2/):
                           motion. `--only groundedai` rebuilds just these two cards; `--only banner`
                           rebuilds just the two banner files.
     cards/docstress.png   the DocStress overview with its precomputed sample run, as taken by the
-                          end-to-end check of the browser demo (GroundedAI/docs/docstress/
+                          end-to-end check of the browser demo (DocStress/docs/docstress/
                           screenshots/overview.png). `--only docstress` rebuilds just this card.
 
 Only files in pouyapd/assets/v2/ are written; the project repositories are read, never changed.
@@ -346,7 +346,7 @@ def groundedai_cards() -> None:
 
 
 def docstress_card() -> None:
-    framed(ROOT / "GroundedAI" / "docs" / "docstress" / "screenshots" / "overview.png",
+    framed(ROOT / "DocStress" / "docs" / "docstress" / "screenshots" / "overview.png",
            OUT / "cards" / "docstress.png",
            "Source: DocStress browser demo · precomputed sample run of a synthetic suite")
 
