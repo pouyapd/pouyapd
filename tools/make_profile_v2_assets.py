@@ -52,7 +52,7 @@ PROJECTS = {  # name: (x, y, label anchor, label dx, label dy)
     "SafeTraj-Prototype": (1118, 262, "end", 4, 30),
     "SafeNav-RL": (958, 334, "middle", 0, 34),
     "TrustRAG": (790, 290, "middle", 0, 32),
-    "GroundedAI": (742, 204, "middle", 0, -20),
+    "DocStress": (742, 204, "middle", 0, -20),
 }
 # links stated in the projects' READMEs ("the same approach", "the workflow as a toolkit")
 RELATED = [("SafeTraj-Experiments", "trajectory-failure-analysis"),
