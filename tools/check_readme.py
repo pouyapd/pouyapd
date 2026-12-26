@@ -56,6 +56,7 @@ def check(readme: Path) -> list:
         if target.startswith(("http://", "https://", "mailto:")):
             continue
         path, _, fragment = target.partition("#")
+        path = path.partition("?")[0]           # GitHub options such as ?raw=true
         if not path:
             if fragment and fragment not in own:
                 problems.append(f"missing anchor: #{fragment}")

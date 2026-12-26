@@ -17,9 +17,9 @@
 <br>
 <b>DocStress | Stress-testing document question-answering systems</b>
 <br>
-<a href="https://pouyapd.github.io/DocStress/"><b>▶ Open the live demo</b></a> · <a href="https://github.com/pouyapd/DocStress">Repository</a> · <a href="assets/v2/showcase/docstress-showcase.mp4">Video in full quality</a>
+<a href="https://pouyapd.github.io/DocStress/"><b>Open the live demo</b></a> · <a href="https://github.com/pouyapd/DocStress">Repository</a> · <a href="assets/v2/showcase/docstress-showcase.mp4?raw=true">Download&nbsp;video&nbsp;(1080p&nbsp;MP4)</a>
 <br>
-<sub>Recorded from the live app and sped up: a real run of 208 tests on fictional documents. The system that fails here is the built-in naive baseline.</sub>
+<sub>A real run from the live app, sped up: 208 tests on fictional documents. The system that fails here is the built-in naive baseline.</sub>
 </p>
 
 **MSc in Computer Engineering (Artificial Intelligence curriculum), University of Genoa, July 2026.** My MSc thesis research was carried out in collaboration with **CNR-IEIIT** within the EU Horizon Europe project [REXASI-PRO](https://cordis.europa.eu/project/id/101070028). I evaluated five pretrained neural trajectory predictors for smart-wheelchair navigation, analysed where they fail, and described the failure regions as interpretable rules that could support safer decisions.

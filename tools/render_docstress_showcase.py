@@ -13,7 +13,8 @@ the short waits for replay and shrink are cut.
 
 The three files share one timeline: the MP4 is 1920x1080 at 60 frames per second, the GIF is
 1280x720 at about 17 (still parts are single long frames), and the PNG is the diagnosis scene,
-for visitors who prefer reduced motion. Needs Pillow, NumPy, ffmpeg and ``playwright`` with
+for visitors who prefer reduced motion. GIF and PNG have rounded, transparent corners like the
+other images of the profile. Needs Pillow, NumPy, ffmpeg and ``playwright`` with
 Chromium (which sets the text with the application's own font).
 """
 
@@ -40,6 +41,7 @@ OUT = ROOT / "assets" / "v2" / "showcase"
 CANVAS = (1280, 720)
 TOP, BAR, APP = 76, 32, (40, 108, 1200, 552)
 STEPS_Y = 660
+CORNER = 20
 
 # colours of the application's dark theme (frontend/src/docstress/docstress.css)
 BG, SURFACE, SURFACE_3, BORDER, BORDER_STRONG = "#0a0b0e", "#15171c", "#262a32", "#252930", "#353a45"
@@ -579,9 +581,11 @@ def make_gif(work: Path, length: float, scale: float = GIF_SCALE, colours: int =
     ends = [[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in (ACCENT_FILL, ACCENT)]
     progress = np.rint(np.linspace(*ends, 9)).astype(np.int32)    # smooth steps for the gradient of the progress bar
     palette = make_palette(pictures[keep], colours, reserved=progress)
+    outside = rounded((width, height), (0, 0, width, height), CORNER * scale) < 0.5
     frames, delays = [], []
     for n, following in zip(keep, keep[1:] + [len(pictures)]):
         index, delay = to_index(pictures[n], palette), (following - n) * GIF_STEP
+        index[outside] = len(palette)       # the transparent entry
         if frames and np.array_equal(index, frames[-1]):
             delays[-1] += delay
         else:
@@ -597,10 +601,15 @@ def make_png(work: Path) -> Path:
     renderer = Renderer(work, 1.5)
     renderer.scenes[3].focus.clear()
     picture = np.asarray(renderer.frame(9.6))
-    palette = make_palette(picture[None], 256, exact=64)
-    image = Image.fromarray(to_index(picture, palette), "P")
-    image.putpalette(palette.tobytes())
-    image.save(target, optimize=True)
+    palette = make_palette(picture[None], 240, exact=64)
+    index = to_index(picture, palette)
+    # 16 more entries: the background colour from solid to transparent, for smooth corners
+    width, height = renderer.size
+    cover = rounded((width, height), (0, 0, width, height), CORNER * renderer.scale)
+    index = np.where(cover < 1, 240 + np.rint((1 - cover) * 15).astype(np.uint8), index).astype(np.uint8)
+    image = Image.fromarray(index, "P")
+    image.putpalette(palette.tobytes() + bytes(int(BG[i:i + 2], 16) for i in (1, 3, 5)) * 16)
+    image.save(target, optimize=True, transparency=bytes([255] * 240 + [255 - 17 * k for k in range(16)]))
     return target
 
 
