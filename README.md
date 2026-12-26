@@ -57,6 +57,7 @@ DocStress is the continuation of GroundedAI, the document question answering app
 Evidence-level evaluation credits a retriever only when it ranks the passage that supports the answer, judged against human evidence annotations. When several annotators marked evidence, the choice of how to combine them into one reference is part of the measurement. TrustRAG measures how much that choice matters.
 
 - **Follow-up study (November 2026; manuscript submitted, not yet peer reviewed).** 3,475 questions from QASPER and Natural Questions. Every chunk of the gold document is ranked by up to eleven localisers (BM25, bi-encoders, ColBERT and cross-encoders) and then rescored under first-annotator, union, plurality, agreement, official and random single-annotator references.
+  - The figures below are for the two main samples (2,197 and 1,278 questions), with six models on QASPER and five on Natural Questions, as released on 28 November 2026.
   - Moving from the first annotator to the union raises rank-1 localisation by 4.2–9.1 points for every model.
   - Random-gold controls show that the gain is not chance or proximity alone: it is 1.7–9.3× the gain from uniform random chunks and 1.7–5.3× the gain from random chunks at the same distance.
   - A single-annotator reference compresses the differences between neural models and BM25.
