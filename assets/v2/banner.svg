@@ -317,7 +317,7 @@
 <text class="t" x="790" y="322" text-anchor="middle" font-size="13.5" fill="#d6e6fb">TrustRAG</text>
 <circle class="halo" cx="742" cy="204" r="16" fill="url(#halo)" style="animation-delay:-4.5s"/>
 <circle cx="742" cy="204" r="5" fill="#eef5ff" stroke="#5ee7ff" stroke-width="1.5"/>
-<text class="t" x="742" y="184" text-anchor="middle" font-size="13.5" fill="#d6e6fb">GroundedAI</text>
+<text class="t" x="742" y="184" text-anchor="middle" font-size="13.5" fill="#d6e6fb">DocStress</text>
 </g>
 <text class="t" x="70" y="118" font-size="12" font-weight="600" fill="#5ee7ff" letter-spacing="1.6">APPLIED AI / ML ENGINEER · RAG &amp; LLM SYSTEMS · TRUSTWORTHY AI EVALUATION</text>
 <rect x="70" y="134" width="54" height="2" rx="1" fill="#5ee7ff" fill-opacity=".8"/>
