@@ -12,6 +12,16 @@
 
 **Applied AI Engineer | LLMs, RAG & Trustworthy AI.** I build AI systems and test when their outputs can be trusted: where they fail, why they fail, and whether a change really helps on held-out data. I apply this to RAG and LLM applications, where answers should be traceable to supporting evidence, and to robot navigation, where the output of a learned model must be safe to act on. My code comes with tests, CI and stated limits.
 
+<p align="center">
+<a href="https://pouyapd.github.io/DocStress/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/v2/showcase/docstress-showcase.png"><img src="assets/v2/showcase/docstress-showcase.gif" width="100%" alt="DocStress in 16 seconds. A question-answering system is tested on a fictional employee handbook. The documents are edited in controlled ways and 208 tests run. The built-in naive baseline passes all 9 original questions but fails 23 of 95 after the edits. One failure is opened: the rule changed to 60 days, the answer still says 30. It is traced to the answer stage, replayed, and shrunk to a minimal example."></picture></a>
+<br>
+<b>DocStress | Stress-testing document question-answering systems</b>
+<br>
+<a href="https://pouyapd.github.io/DocStress/"><b>Open the live demo</b></a> · <a href="https://github.com/pouyapd/DocStress">Repository</a> · <a href="https://github.com/pouyapd/pouyapd/raw/main/assets/v2/showcase/docstress-showcase.mp4">Download&nbsp;video&nbsp;(1080p&nbsp;MP4)</a>
+<br>
+<sub>A real run from the live app, sped up: 208 tests on fictional documents. The system that fails here is the built-in naive baseline.</sub>
+</p>
+
 **MSc in Computer Engineering (Artificial Intelligence curriculum), University of Genoa, July 2026.** My MSc thesis research was carried out in collaboration with **CNR-IEIIT** within the EU Horizon Europe project [REXASI-PRO](https://cordis.europa.eu/project/id/101070028). I evaluated five pretrained neural trajectory predictors for smart-wheelchair navigation, analysed where they fail, and described the failure regions as interpretable rules that could support safer decisions.
 
 **One focus, four areas:**
@@ -26,8 +36,6 @@
 Can a reader check where each answer comes from, and does the evaluation measure what it claims to measure?
 
 ### [DocStress](https://github.com/pouyapd/DocStress): stress tests for document question answering
-
-<a href="https://pouyapd.github.io/DocStress/"><img src="assets/v2/cards/docstress.png" alt="The DocStress overview in the browser demo: a precomputed sample run of a synthetic suite, with test cases, robustness, failure rate and regressions with 95% intervals, and success per pipeline stage" width="100%"></a>
 
 **[▶ Try the browser demo](https://pouyapd.github.io/DocStress/)** (runs in your browser; no install) · [Repository](https://github.com/pouyapd/DocStress) · [Benchmark](https://github.com/pouyapd/DocStress/blob/main/docs/docstress/BENCHMARK.md) · [How the suites are built](https://github.com/pouyapd/DocStress/blob/main/docs/docstress/SUITES.md)
 
@@ -123,4 +131,4 @@ The same approach on real pedestrian trajectories (ETH dataset, 719 trajectories
 
 [LinkedIn](https://www.linkedin.com/in/pouya-bathaei-pourmand-021654325/) · pouyapd68@gmail.com · Genoa, Italy · open to relocation
 
-<sub>The banner's project map is a diagram of the repositories above; its motion is CSS-only, and a still version is shown when your system asks for reduced motion. The project images are figures and screenshots from those repositories, and the SafeNav-RL animation replays its stored benchmark trajectories. All are framed by <a href="tools/make_profile_v2_assets.py"><code>tools/make_profile_v2_assets.py</code></a>.</sub>
+<sub>The banner's project map is a diagram of the repositories above; its motion is CSS-only, and a still version is shown when your system asks for reduced motion. The DocStress animation is recorded from its live demo by <a href="tools/record_docstress_showcase.py"><code>tools/record_docstress_showcase.py</code></a> and edited by <a href="tools/render_docstress_showcase.py"><code>tools/render_docstress_showcase.py</code></a>; it has a still version too. The other project images are figures and screenshots from those repositories, and the SafeNav-RL animation replays its stored benchmark trajectories; they are framed by <a href="tools/make_profile_v2_assets.py"><code>tools/make_profile_v2_assets.py</code></a>.</sub>
