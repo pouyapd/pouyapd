@@ -21,6 +21,8 @@ Assets of the animated profile design (assets/v2/):
     cards/docstress.png   the DocStress overview with its precomputed sample run, as taken by the
                           end-to-end check of the browser demo (DocStress/docs/docstress/
                           screenshots/overview.png). `--only docstress` rebuilds just this card.
+                          The README shows the recorded showcase instead (assets/v2/showcase/, made
+                          by record_docstress_showcase.py and render_docstress_showcase.py).
 
 Only files in pouyapd/assets/v2/ are written; the project repositories are read, never changed.
 Run from the folder that contains the repositories:
