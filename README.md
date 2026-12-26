@@ -6,6 +6,7 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/pouya-bathaei-pourmand-021654325/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Pouya%20Bathaei%20Pourmand-0a66c2?style=flat-square&logo=linkedin&logoColor=white"></a>
   <a href="mailto:pouyapd68@gmail.com"><img alt="Email" src="https://img.shields.io/badge/email-pouyapd68%40gmail.com-0a1330?style=flat-square&logo=gmail&logoColor=5ee7ff"></a>
+  <a href="https://pouyapd.github.io/DocStress/"><img alt="DocStress browser demo" src="https://img.shields.io/badge/demo-DocStress-2ea043?style=flat-square"></a>
   <a href="https://pouyapd.github.io/GroundedAI/"><img alt="GroundedAI live demo" src="https://img.shields.io/badge/live%20demo-GroundedAI-2ea043?style=flat-square"></a>
   <a href="https://doi.org/10.5281/zenodo.19513187"><img alt="Preprint DOI" src="https://img.shields.io/badge/preprint-10.5281%2Fzenodo.19513187-1d3461?style=flat-square"></a>
 </p>
@@ -17,7 +18,7 @@
 **One focus, four areas:**
 
 - **Trustworthy AI and evaluation:** model reliability, failure analysis, held-out and pre-registered tests, statistical testing and confidence intervals.
-- **RAG and LLM systems:** hybrid retrieval and reranking, citation grounding, checks of each answer statement against its sources, LoRA fine-tuning compared with the base model ([GroundedAI](https://github.com/pouyapd/GroundedAI), [TrustRAG](https://github.com/pouyapd/TrustRAG)).
+- **RAG and LLM systems:** controlled stress tests that trace each failure to its pipeline stage, hybrid retrieval and reranking, citation grounding, checks of each answer statement against its sources, LoRA fine-tuning compared with the base model ([DocStress](https://github.com/pouyapd/DocStress), [GroundedAI](https://github.com/pouyapd/DocStress/blob/main/docs/GROUNDEDAI.md), [TrustRAG](https://github.com/pouyapd/TrustRAG)).
 - **AI engineering:** Python, FastAPI, PostgreSQL + pgvector, automated testing and CI/CD.
 - **Safe autonomous systems:** black-box evaluation of neural trajectory predictors, interpretable failure rules, and reinforcement learning behind a safety filter, in offline evaluation and simulation ([SafeTraj-Experiments](https://github.com/pouyapd/SafeTraj-Experiments), [SafeNav-RL](https://github.com/pouyapd/SafeNav-RL)).
 
@@ -25,25 +26,32 @@
 
 Can a reader check where each answer comes from, and does the evaluation measure what it claims to measure?
 
-### [GroundedAI](https://github.com/pouyapd/GroundedAI): evidence-grounded document question answering
+### [DocStress](https://github.com/pouyapd/DocStress): stress tests for document question answering
 
-<a href="https://github.com/pouyapd/GroundedAI"><picture>
+<a href="https://pouyapd.github.io/DocStress/"><img src="assets/v2/cards/docstress.png" alt="The DocStress overview in the browser demo: a precomputed sample run of a synthetic suite, with test cases, robustness, failure rate and regressions with 95% intervals, and success per pipeline stage" width="100%"></a>
+
+**[▶ Try the browser demo](https://pouyapd.github.io/DocStress/)** (runs in your browser; no install) · [Repository](https://github.com/pouyapd/DocStress) · [Benchmark](https://github.com/pouyapd/DocStress/blob/main/docs/docstress/BENCHMARK.md) · [How the suites are built](https://github.com/pouyapd/DocStress/blob/main/docs/docstress/SUITES.md)
+
+DocStress tests a document question answering (RAG) system by editing its documents in controlled ways: a value changed, a unit restated, a page break before the value, a sentence turned into a table, an outdated edition left next to the current one, a reworded question. Every answer is checked against the value that is right by construction, so no human labels or model judges are needed. Each failure is traced to the first stage that went wrong (extraction, retrieval, answer or citation), saved as a case file that replays byte for byte, and can be shrunk to a minimal case.
+
+- **Method:** six synthetic suites (57 facts, 676 tests per target), deterministic PDF rendering, two controls that must pass every test, and four planted bugs that must be found at their own stage (all found, no false alarms). Results carry Wilson intervals; systems are compared on the same tests with an exact McNemar test and a bootstrap over facts. A separate held-out evaluation of DocStress itself, on systems with injected defects, found all 2,875 defective outputs with no false alarm on clean systems ([details](https://github.com/pouyapd/DocStress/blob/main/docs/docstress/DIAGNOSTIC_EVALUATION.md)).
+- **Software:** a Python engine with a command line, a local FastAPI app and a React + TypeScript interface (suites, systems, runs, a failure explorer with replay and shrink, analytics, reports with JSON and CSV export). The same engine runs in the browser with Pyodide. Any system can be tested over a four-endpoint HTTP protocol. CI runs the tests, a reproducibility check of the benchmark and end-to-end browser checks of the interface.
+- **Results, as measured:** on the six suites, GroundedAI passed 58.1% of the tests and an independent baseline 55.6%; the difference is not significant (McNemar p = 0.33; bootstrap interval of the difference −8.8 to +12.8 points). Where they fail differs: the baseline at retrieval and answer, GroundedAI almost only at answer. With an outdated edition next to the current one, GroundedAI stated both figures in 40 of 57 tests and warned that its sources disagree in 52.
+- **Limits:** fictional, clean, single-column English PDFs written by one author; neither tested system uses a language model; every question asks for one figure. The results describe these two systems on these suites, not accuracy on real documents.
+
+### [GroundedAI](https://github.com/pouyapd/DocStress/blob/main/docs/GROUNDEDAI.md): evidence-grounded document question answering
+
+<a href="https://github.com/pouyapd/DocStress/blob/main/docs/GROUNDEDAI.md"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/v2/cards/groundedai.png">
   <img src="assets/v2/cards/groundedai.gif" alt="Recording of the GroundedAI live demo: the optional NLI meaning check is switched on, the ferry-guide sample PDF is selected and a question is asked; the answer cites S1 and shows the quoted sentence with its page (p. 2), the lexical claim check and the meaning check; then the table of checks that ran is opened, listing retrieval, citation labels, lexical match, added details (not checked: optional rule, off by default), question relevance, meaning (entailment) and answer correctness (not assessed)" width="100%">
 </picture></a>
 
-**[▶ Try the live demo](https://pouyapd.github.io/GroundedAI/)** (runs entirely in your browser; no install) · [Repository](https://github.com/pouyapd/GroundedAI) · [Development branch](https://github.com/pouyapd/GroundedAI/tree/upgrade/evidence-quality-2026-12) · [API docs](https://groundedai-api-jyza.onrender.com/docs)
+**[▶ Try the live demo](https://pouyapd.github.io/GroundedAI/)** (runs entirely in your browser; no install) · [Documentation](https://github.com/pouyapd/DocStress/blob/main/docs/GROUNDEDAI.md) · [API docs](https://groundedai-api-jyza.onrender.com/docs)
 
-A complete document question-answering application, from PDF upload to a checked answer. Every statement comes back with the exact quoted sentence, its document and page, and the checks that ran on it; when the documents do not support an answer, it refuses and says why. It is built to help people find and inspect evidence, not to decide for them.
+The document question answering application DocStress was first tested on, now kept frozen in the same repository as its reference system. Every statement comes back with the exact quoted sentence, its document and page, and the checks that ran on it; when the documents do not support an answer, it refuses and says why.
 
-- **Application:** FastAPI backend, React + TypeScript frontend, SQLite FTS5 or PostgreSQL + pgvector with Alembic migrations, Docker and Docker Compose, 8 CI jobs including PostgreSQL, the Docker image and a browser check of the live demo.
-- **Retrieval and verification:** page-aware chunking, hybrid retrieval (BM25 + vectors, reciprocal rank fusion), citation-label checks, a claim check of every statement against the retrieved passages, refusals with reasons, and notes when two sources or editions disagree. An optional NLI meaning check (DeBERTa-v3-xsmall, int8 ONNX) reached macro-F1 .716 on 108 hand-written test claims, against .388 for the lexical check.
-- **Live version:** the real Python backend runs in the browser as WebAssembly (Pyodide), with an optional Qwen2.5-1.5B-Instruct model on the visitor's GPU (WebLLM); the API runs on Render's free tier with Neon PostgreSQL + pgvector, key-protected (it sleeps when idle, so the first request takes about a minute).
-- **Development branch (December 2026, not yet merged or deployed):** a full-quality mode with three local ONNX models (bge-small embeddings, a MiniLM cross-encoder for reranking and answer-sentence scoring, RapidOCR for scanned pages), pinned by SHA-256; a Compare page that lists changes between two editions of a document with their pages; questions across a whole workspace; per-tenant API keys with document isolation; protection against cross-site writes and DNS rebinding; a script of 32 HTTP attacks, all stopped; 924 backend tests.
-- **Evaluation, reported as measured:** on a held-out regulatory test written without access to the code and run once, every quote was verbatim and on the right page and 9 of 11 pre-registered thresholds were met, but answer precision (0.60, threshold 0.75) and edition-comparison noise (0.73, threshold 0.75) were not, so the branch is not released. A new held-out test is pre-registered. A LoRA fine-tune of Qwen2.5-1.5B on a free Colab T4 improved the citation format (53 of 53 replies) but lowered correctness (23 of 40 against 34), so it was not adopted ([results](https://github.com/pouyapd/GroundedAI/blob/main/docs/FINETUNING.md)).
-
-<a href="https://github.com/pouyapd/GroundedAI/tree/upgrade/evidence-quality-2026-12"><img src="assets/v2/cards/groundedai-dev-preview.png" alt="Development preview of GroundedAI in full quality: a question about software classification asked across two editions of the public MDCG 2019-11 guidance, answered with two quoted sentences, each with its document, page 14 and an Open this page link, and a note asking the reader to check the answer" width="100%"></a>
-<sub>Development preview from the local application (December 2026); not in the live demo.</sub>
+- **Application:** FastAPI backend, React + TypeScript frontend, SQLite FTS5 or PostgreSQL + pgvector with Alembic migrations, Docker; hybrid retrieval (BM25 + vectors, reciprocal rank fusion), citation checks and a claim check of every statement against the retrieved passages. The live demo runs the Python backend in the browser (Pyodide); the API runs on Render's free tier with Neon PostgreSQL (it sleeps when idle).
+- **Evaluation, reported as measured:** an optional NLI meaning check reached macro-F1 .716 on 108 hand-written test claims, against .388 for the lexical check. On a held-out regulatory test run once, 9 of 11 pre-registered thresholds were met, but answer precision (0.60, threshold 0.75) and edition-comparison noise were not, so that development branch was not released. A LoRA fine-tune of Qwen2.5-1.5B improved the citation format but lowered correctness (23 of 40 against 34), so it was not adopted ([results](https://github.com/pouyapd/DocStress/blob/main/docs/FINETUNING.md)).
 
 ### [TrustRAG](https://github.com/pouyapd/TrustRAG): evidence-level retrieval evaluation and reference construction
 
