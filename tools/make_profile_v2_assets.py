@@ -88,8 +88,7 @@ def banner_svg(animated: bool = True) -> str:
         css = ".t{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}"
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
              f'role="img" aria-labelledby="title desc">',
-             '<title id="title">Pouya Bathaei Pourmand: Applied AI / ML Engineer, RAG and LLM systems, '
-             'trustworthy AI evaluation</title>',
+             '<title id="title">Pouya Bathaei Pourmand: Applied AI Engineer, LLMs, RAG and trustworthy AI</title>',
              '<desc id="desc">Banner with a map of the six projects on this profile, linked to a central '
              'trustworthy-AI node, over a slowly drifting particle network.</desc>',
              f"<style>{' '.join(l.strip() for l in css.strip().splitlines())}</style>",
@@ -171,7 +170,7 @@ def banner_svg(animated: bool = True) -> str:
     # text block
     parts += [
         f'<text class="t" x="70" y="118" font-size="12" font-weight="600" fill="{CYAN}" letter-spacing="1.6">'
-        f'APPLIED AI / ML ENGINEER · RAG &amp; LLM SYSTEMS · TRUSTWORTHY AI EVALUATION</text>',
+        f'APPLIED AI ENGINEER · LLMs, RAG &amp; TRUSTWORTHY AI</text>',
         f'<rect x="70" y="134" width="54" height="2" rx="1" fill="{CYAN}" fill-opacity=".8"/>',
         f'<text class="t" x="68" y="190" font-size="44" font-weight="700" fill="{INK}">Pouya Bathaei Pourmand</text>',
         f'<text class="t" x="70" y="240" font-size="19.5" fill="{INK_2}">I build RAG and LLM systems and measure where</text>',
