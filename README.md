@@ -57,13 +57,13 @@ DocStress evolved from GroundedAI, a document question answering application tha
 
 Evidence-level evaluation credits a retriever only when it ranks the passage that supports the answer, judged against human evidence annotations. When several annotators marked evidence, the choice of how to combine them into one reference is part of the measurement. TrustRAG measures how much that choice matters.
 
-- **Follow-up study (November 2026; manuscript submitted, not published).** 3,475 questions from QASPER and Natural Questions. Every chunk of the gold document is ranked by up to eleven localisers (BM25, bi-encoders, ColBERT and cross-encoders) and then rescored under first-annotator, union, plurality, agreement, official and random single-annotator references.
+- **Expanded study (November 2026; submitted to *Information Processing & Management* (IP&M), not accepted or published).** 3,475 questions from QASPER and Natural Questions. Every chunk of the gold document is ranked by up to eleven localisers (BM25, bi-encoders, ColBERT and cross-encoders) and then rescored under first-annotator, union, plurality, agreement, official and random single-annotator references.
   - The figures below are for the two main samples (2,197 and 1,278 questions), with six models on QASPER and five on Natural Questions, as released on 28 November 2026.
   - Moving from the first annotator to the union raises rank-1 localisation by 4.2–9.1 points for every model.
   - Random-gold controls show that the gain is not chance or proximity alone: it is 1.7–9.3× the gain from uniform random chunks and 1.7–5.3× the gain from random chunks at the same distance.
   - A single-annotator reference compresses the differences between neural models and BM25.
   - 8–18% of a model's rank-1 "misses" are passages another annotator marked as evidence.
-- **Earlier study (tag v1.1.0, September 2026):** seven localisers on 590 questions, a failure-attribution check against 200 author-labelled QASPER units (accuracy 0.700 vs 0.600), and a withdrawn BM25 result kept on record. *Language Resources and Evaluation* desk-rejected that manuscript in November 2026, without peer review.
+- **Earlier study (tag v1.1.0, September 2026):** seven localisers on 590 questions, a failure-attribution check against 200 author-labelled QASPER units (accuracy 0.700 vs 0.600), and a withdrawn BM25 result kept on record. This study is the foundation that the expanded study builds on.
 
 Cluster-level permutation tests with Holm correction (exact McNemar as a secondary test), cluster bootstrap intervals, power analysis, Krippendorff's α. 228 reported metric values were re-derived independently, and the analyses re-run from released text-free per-question files. All runs are CPU-only with small to mid-size models. The one human adjudication was done by me alone, with no second annotator. Software and annotation data on Zenodo: [10.5281/zenodo.22879358](https://doi.org/10.5281/zenodo.22879358), [10.5281/zenodo.22879569](https://doi.org/10.5281/zenodo.22879569).
 
