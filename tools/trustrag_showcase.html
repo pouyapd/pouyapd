@@ -1,0 +1,220 @@
+<!doctype html>
+<!-- The picture of the TrustRAG showcase. render(t) draws the moment t (seconds); nothing runs by itself.
+     tools/render_trustrag_showcase.py fills DATA from the public TrustRAG result files and takes the frames. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>TrustRAG showcase</title>
+<style>
+  @font-face { font-family: Inter; src: url(FONT_URL); font-weight: 100 900 }
+  :root { --bg:#0a0b0e; --surface:#15171c; --tile:#1d2027; --border:#2a2f38; --strong:#3a414d;
+          --text:#e9ebf0; --text2:#a6adba; --text3:#8a92a1; --first:#4a9dff; --other:#23cfa3; --bad:#ff8b86 }
+  * { box-sizing: border-box; margin: 0 }
+  html, body { background: var(--bg) }
+  body { width: 1280px; height: 720px; overflow: hidden; position: relative; color: var(--text);
+         font-family: Inter; font-feature-settings: "cv11","ss01"; line-height: 1 }
+  .abs { position: absolute; left: 0; top: 0; white-space: nowrap }
+  .first { color: var(--first) } .other { color: var(--other) } .bad { color: var(--bad) }
+  .head { left: 40px; top: 25px; font-size: 36px; font-weight: 650; letter-spacing: -.022em }
+  .sub { left: 41px; top: 80px; font-size: 21px; font-weight: 450; color: var(--text2) }
+  .sub b { font-weight: 600; color: var(--text) }
+  .qcard { left: 40px; top: 112px; width: 1200px; height: 150px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 27px 32px }
+  .qcard small { display: block; font-size: 20px; font-weight: 500; color: var(--text3); margin-bottom: 20px }
+  .qcard p { font-size: 40px; font-weight: 600; letter-spacing: -.02em }
+  .tile { border-radius: 8px; background: var(--tile); border: 1px solid var(--border); display: grid; place-items: center; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text2) }
+  .tile i { position: absolute; inset: 0; border-radius: 7px; opacity: 0 }
+  .tile span { position: relative }
+  .lines { position: absolute; left: 10px; right: 10px; top: 16px; height: 96px;
+           background: repeating-linear-gradient(#353b46 0 3px, transparent 3px 12px) }
+  .who { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; font-weight: 650; color: #06121f }
+  .bracket { height: 12px; border: 3px solid; border-bottom: 0; border-radius: 6px 6px 0 0 }
+  .quote { width: 586px; height: 186px; background: var(--surface); border: 1px solid var(--border); border-top-width: 4px; border-radius: 12px; padding: 24px 28px; white-space: normal }
+  .quote small { display: block; font-size: 20px; font-weight: 600; margin-bottom: 17px }
+  .quote p { font-size: 25px; line-height: 1.38; font-weight: 450; color: var(--text2) }
+  .quote b { font-weight: 650; color: var(--text) }
+  .name { font-size: 20.5px; font-weight: 600; letter-spacing: -.01em }
+  .name small { display: block; margin-top: 7px; font-size: 18px; font-weight: 450; letter-spacing: 0; color: var(--text3) }
+  .badge { width: 34px; height: 34px }
+  .rank { font-size: 18px; font-weight: 500; color: var(--text3) }
+  .column { border: 2px solid var(--text2); border-radius: 12px }
+  .seg { display: flex; border: 1px solid var(--strong); border-radius: 10px; font-size: 21px; font-weight: 550; color: var(--text3); overflow: hidden }
+  .seg span { padding: 13px 20px 14px; border-left: 1px solid var(--strong) } .seg span:first-child { border-left: 0 }
+  .label { font-size: 21px; font-weight: 500; color: var(--text2) }
+  .big { font-size: 30px; font-weight: 650; letter-spacing: -.015em }
+  .axis { width: 1px; background: #23272f }
+  .bar { height: 6px; border-radius: 3px; transform-origin: 0 50%; background: linear-gradient(90deg, #2b5f99, #17806a) }
+  .dot { width: 20px; height: 20px; border-radius: 50% }
+  .num { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums }
+  .verdict { width: 586px; height: 118px; background: var(--surface); border: 1px solid var(--border); border-left-width: 5px; border-radius: 12px; padding: 21px 26px }
+  .verdict small { display: block; font-size: 20px; font-weight: 600; margin-bottom: 16px }
+  .verdict p { font-size: 30px; font-weight: 600; letter-spacing: -.015em }
+  .foot { left: 40px; top: 665px; display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 650; letter-spacing: -.015em }
+  ol { list-style: none; padding: 0; position: absolute; right: 40px; top: 666px; display: flex; gap: 28px }
+  li { display: flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 500; color: var(--text3) }
+  li b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 600; border: 1.5px solid var(--strong) }
+  li.done b { border-color: var(--first); color: var(--first) }
+  li.now { color: var(--text) } li.now b { background: #1c6fd0; border-color: #1c6fd0; color: #fff }
+  .end { inset: 0; background: var(--bg); text-align: center }
+  .end > * { position: absolute; left: 0; right: 0 }
+</style>
+<body></body>
+<script>
+const D = DATA_JSON;
+const T = { cut: 1.0, marks: 3.0, others: 4.3, quotes: 4.0, rank: 7.2, sort: 8.0, first: 10.5, union: 13.0,
+            chart: 16.4, move: 17.0, verdict: 19.0, end: 22.5, length: 25.0 };
+const clamp = (u) => Math.min(1, Math.max(0, u));
+const ease = (u) => { u = clamp(u); return u * u * u * (u * (6 * u - 15) + 10) };
+const out = (u) => 1 - (1 - clamp(u)) ** 3;
+const span = (t, a, d) => (t - a) / d;
+const mix = (a, b, u) => a + (b - a) * u;
+const body = document.body;
+const add = (cls, html = "", parent = body) => { const e = document.createElement("div"); e.className = "abs " + cls; e.innerHTML = html; parent.append(e); return e };
+const show = (e, a) => { e.style.opacity = a; e.style.visibility = a > 0.002 ? "visible" : "hidden" };
+const move = (e, x, y, s = 1) => { e.style.transform = `translate(${x}px,${y}px) scale(${s})` };
+const between = (t, a, b, d = .3) => Math.min(out(span(t, a, d)), 1 - ease(span(t, b - .2, .2)));
+
+const N = D.passages, FIRST = new Set(D.first), OTHER = new Set(D.other);
+const colour = (p) => FIRST.has(p) ? "var(--first)" : "var(--other)";
+const marked = (p) => FIRST.has(p) || OTHER.has(p);
+
+// headlines: [start, end, step, html, line below]
+const Q = `Question: <b>${D.question}</b>`;
+const HEADS = [
+  [0, T.marks, 0, `One question, one document, ${N} passages`, ""],
+  [T.marks, T.rank, 1, `Five annotators marked <span class=first>two</span> <span class=other>different</span> passages`, `${Q}`],
+  [T.rank, T.first, 2, `Five retrieval models rank all ${N} passages`, Q],
+  [T.first, T.union, 3, `Judged by the <span class=first>first annotator</span>, all five models miss`, Q],
+  [T.union, T.chart, 3, `Judged by <span class=other>every annotator</span>, four models are right`, Q],
+  [T.chart, T.verdict, 4, `Across ${D.n} questions, every score moves`, `Share of questions with evidence at rank 1 (hit@1), Natural Questions`],
+  [T.verdict, T.end, 4, `Same rankings, a different conclusion`, `Share of questions with evidence at rank 1 (hit@1), Natural Questions`],
+];
+const heads = HEADS.map(([a, b, s, h, l]) => [add("head", h), add("sub", l), a, b]);
+
+// scene 1: the question; the document as one sheet that is cut into passages
+const qcard = add("qcard", `<small>Question from Natural Questions &nbsp;·&nbsp; Document: Wikipedia, “${D.document}”</small><p>${D.question}</p>`);
+const strip = [...Array(N)].map((_, i) => { const e = add("tile", `<div class=lines></div><i></i><span>${i + 1}</span>`); e.style.width = "68px"; return e });
+
+// scene 2: who marked what
+const people = D.marks.map((m, k) => { const e = add("who", `A${k + 1}`); e.style.background = colour(m[0]); return [e, m] });
+const brackets = [D.first, D.other].map((g) => { const e = add("bracket"); e.style.borderColor = colour(g[0]); e.style.width = (g.length * 75.47 - 7.4) + "px"; return [e, g] });
+const quotes = D.quotes.map((q, k) => { const e = add("quote", `<small class="${k ? "other" : "first"}">${q.who}</small><p>${q.html}</p>`); e.style.borderTopColor = k ? "var(--other)" : "var(--first)"; return e });
+const both = add("label", "Both passages answer the question.");
+
+// scenes 3 and 4: every model's stored order of the passages
+const X0 = 272, PX = 60.8, Y0 = 150, PY = 74;
+const names = D.models.map((m) => add("name", `${m.name}<small>${m.kind}</small>`));
+const ranks = [...Array(N)].map((_, i) => { const e = add("rank", i ? i + 1 : "rank 1"); e.style.width = "80px"; e.style.textAlign = "center"; return e });
+const rows = D.models.map((m) => m.order.map((p, r) => { const e = add("tile", `<i></i><span>${p}</span>`); e.style.width = "54px"; e.style.height = "52px"; e.style.fontSize = "20px"; return { e, p, r } }));
+const column = add("column"); column.style.width = "62px"; column.style.height = (4 * PY + 52 + 12) + "px";
+const icon = (ok) => `<svg width=34 height=34 viewBox="0 0 34 34" fill=none stroke-linecap=round stroke-linejoin=round><circle cx=17 cy=17 r=15.5 fill="${ok ? "#23cfa3" : "#33201f"}" stroke="${ok ? "#23cfa3" : "#ff8b86"}" stroke-width=1.6 /><path d="${ok ? "M10.5 17.6l4.4 4.4 8.6-9.4" : "M12 12l10 10M22 12l-10 10"}" stroke="${ok ? "#06251d" : "#ff8b86"}" stroke-width=3 /></svg>`;
+const miss = D.models.map(() => add("badge", icon(false))), hit = D.models.map((m) => add("badge", icon(m.hit_union)));
+const seg = add("seg", D.references.map((r) => `<span>${r}</span>`).join(""));
+const segLabel = add("label", "Evidence reference");
+const tally = [add("big", `<span class=bad>${D.hits_first} of 5</span> hit at rank 1`), add("big", `<span class=other>${D.hits_union} of 5</span> hit at rank 1`)];
+const rare = add("label", `On this corpus, ${D.penalised} of a model’s rank-1 misses are passages another annotator marked.`);
+
+const square = (c) => `<span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:var(--${c});margin-right:10px;vertical-align:-2px"></span>`;
+const legend = add("label", `${square("first")}marked by annotators ${D.marks.map((m, i) => FIRST.has(m[0]) ? i + 1 : 0).filter(Boolean).join(", ")} &emsp; ${square("other")}marked by annotators ${D.marks.map((m, i) => OTHER.has(m[0]) ? i + 1 : 0).filter(Boolean).join(", ")}`);
+const dot = (c) => `<span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--${c});margin-right:10px;vertical-align:-2px"></span>`;
+const key = add("label", `${dot("first")}reference: first annotator &emsp; ${dot("other")}reference: union of all annotators`);
+const gains = add("big", `${D.gains} <span style="color:var(--text2);font-weight:500">for the same rankings</span>`); gains.style.fontSize = "38px";
+const honest = add("label", "1 of 10 model pairs changes significance. Permutation test by page, Holm-corrected.");
+
+// scene 5: scores under the two references
+const CX = (v) => 300 + (v - 30) / 30 * 760, CY = (k) => 148 + k * 56;
+const axes = [30, 40, 50, 60].map((v) => { const a = add("axis"); a.style.height = "278px"; const l = add("rank", v + "%"); l.style.width = "60px"; l.style.textAlign = "center"; return [a, l, v] });
+const chart = D.models.map((m) => ({ m, bar: add("bar"), d0: add("dot"), d1: add("dot"), n: add("num", `<span class=first>${m.first.toFixed(1)}</span> <span style="color:var(--text3)">→</span> <span class=other>${m.union.toFixed(1)}</span>`) }));
+chart.forEach((c) => { c.d0.style.background = "var(--first)"; c.d1.style.background = "var(--other)" });
+const verdicts = D.verdicts.map((v, k) => { const e = add("verdict", `<small class="${k ? "other" : "first"}">${v.who}</small><p>${v.html}</p>`); e.style.borderLeftColor = k ? "var(--other)" : "var(--first)"; return e });
+
+// footer
+const mark = (s) => `<svg width=${s} height=${s} viewBox="0 0 28 28"><rect width=28 height=28 rx=6 fill="#1a2433"/><rect x=6 y=6.5 width=16 height=4 rx=1.5 fill="#23cfa3"/><rect x=6 y=12 width=12 height=4 rx=1.5 fill="#4a9dff"/><rect x=6 y=17.5 width=8 height=4 rx=1.5 fill="#4a5261"/></svg>`;
+const foot = add("foot", mark(28) + "TrustRAG");
+const steps = document.createElement("ol"); body.append(steps);
+steps.innerHTML = ["Question", "Annotators", "Ranking", "Reference", "Effect"].map((s, i) => `<li><b>${i + 1}</b>${s}</li>`).join("");
+
+// closing card
+const end = add("end", `<div style="top:142px;display:flex;justify-content:center;align-items:center;gap:26px;font-size:92px;font-weight:700;letter-spacing:-.035em">${mark(92)}TrustRAG</div>
+  <div style="top:286px;font-size:34px;font-weight:500;letter-spacing:-.015em;color:var(--text2)">Evidence-level evaluation of retrieval for RAG</div>
+  <div style="top:372px"><span style="display:inline-block;font-size:30px;font-weight:600;letter-spacing:-.01em;color:#fff;background:#1c6fd0;border-radius:12px;padding:20px 34px 21px">github.com/pouyapd/TrustRAG</span></div>
+  <div style="top:500px;font-size:22px;font-weight:500;color:var(--text2)">Research code and public results &nbsp;·&nbsp; ${D.n_all} questions &nbsp;·&nbsp; QASPER and Natural Questions</div>
+  <div style="top:540px;font-size:22px;font-weight:500;color:var(--text3)">Cluster-level tests, random-gold controls, analyses rerun in CI</div>`);
+
+function render(t, poster = false) {
+  heads.forEach(([h, s, a, b]) => { const v = t >= a && t < b ? (a ? out(span(t, a, .3)) : 1) : 0; show(h, v); show(s, v); h.style.transform = s.style.transform = `translateY(${(1 - v) * 8}px)` });
+  const step = HEADS.reduce((n, h) => t >= h[0] ? h[2] : n, 0);
+  [...steps.children].forEach((li, i) => { li.className = i < step ? "done" : i === step ? "now" : "" });
+
+  // the document strip
+  const cut = ease(span(t, T.cut, .7)), up = ease(span(t, T.marks - .1, .6)), gone = ease(span(t, T.rank, .35));
+  show(qcard, 1 - ease(span(t, T.marks - .15, .3)));
+  strip.forEach((e, i) => {
+    const pitch = mix(68, 75.47, cut), x0 = mix((1280 - 16 * 68) / 2, 40, cut);
+    e.style.height = mix(300, 128, up) + "px"; e.style.fontSize = "24px";
+    const r = 8 * cut, l8 = i ? r : 8, r8 = i === N - 1 ? 8 : r; e.style.borderRadius = `${l8}px ${r8}px ${r8}px ${l8}px`; e.style.border = cut < .02 ? "0" : "";
+    const lines = e.children[0]; lines.style.opacity = 1 - .8 * cut; lines.style.height = (mix(300, 128, up) - 32) + "px"; lines.style.left = lines.style.right = mix(0, 10, cut) + "px";
+    if (cut < .02) { lines.style.left = i ? "0" : "22px"; lines.style.right = i === N - 1 ? "22px" : "0" }
+    e.children[2].style.opacity = ease(span(t, T.cut + .35 + i * .03, .3));
+    e.children[2].style.background = "var(--tile)"; e.children[2].style.padding = "4px 6px"; e.children[2].style.borderRadius = "5px";
+    const on = marked(i + 1) ? out(span(t, FIRST.has(i + 1) ? T.marks + .5 : T.others + .2, .35)) : 0;
+    e.children[1].style.opacity = on; e.children[1].style.background = colour(i + 1);
+    if (on > .5) { e.children[2].style.background = "none"; e.children[2].style.color = "#06121f" } else e.children[2].style.color = "";
+    move(e, x0 + i * pitch, mix(304, 206, up)); show(e, 1 - gone);
+  });
+  let count = {};
+  people.forEach(([e, m], k) => {
+    const g = FIRST.has(m[0]) ? D.first : D.other, key = g[0], n = D.marks.filter((q) => q[0] === key).length, j = (count[key] = (count[key] ?? -1) + 1);
+    const start = (key === D.first[0] ? T.marks + .35 : T.others) + j * .14, u = out(span(t, start, .35));
+    const wide = n * 52 - 6, mid = 40 + (g[0] - 1 + g.length / 2) * 75.47 - 3.7;
+    move(e, Math.max(40, mid - wide / 2) + j * 52, mix(118, 128, u)); show(e, u * (1 - gone));
+  });
+  brackets.forEach(([e, g], k) => { const u = out(span(t, k ? T.others + .1 : T.marks + .45, .3)); move(e, 40 + (g[0] - 1) * 75.47, 184); show(e, u * (1 - gone)) });
+  quotes.forEach((e, k) => { const u = out(span(t, k ? T.others + .45 : T.marks + .85, .4)); move(e, k ? 654 : 40, mix(392, 380, u)); show(e, u * (1 - gone)) });
+  { const u = out(span(t, T.others + 1.1, .35)); move(both, 40, 596); show(both, u * (1 - gone)) }
+
+  // the rankings
+  const leave = ease(span(t, T.chart, .35)), inn = out(span(t, T.rank + .3, .35));
+  const unionOn = ease(span(t, T.union, .4)), firstOnly = ease(span(t, T.first, .4));
+  const toChart = ease(span(t, T.chart + .05, .5));
+  const dimRow = (k) => k > 1 ? 1 - .72 * ease(span(t, T.verdict, .4)) : 1;
+  names.forEach((e, k) => { move(e, 40, mix(Y0 + k * PY + 2, CY(k) - 10, toChart)); show(e, inn * dimRow(k)); e.children[0].style.opacity = 1 - toChart });
+  ranks.forEach((e, i) => { move(e, X0 + i * PX + 27 - 40, Y0 - 30); show(e, out(span(t, T.sort + .9, .3)) * (1 - leave)) });
+  rows.forEach((row, k) => row.forEach(({ e, p, r }) => {
+    const u = ease(span(t, T.sort + k * .13 + r * .012, .95));
+    const x = X0 + mix(p - 1, r, u) * PX, y = Y0 + k * PY - Math.sin(Math.PI * u) * Math.min(9, Math.abs(p - 1 - r) * 1.2);
+    move(e, x, y); show(e, out(span(t, T.rank + .3 + k * .05, .3)) * (1 - leave));
+    let on = marked(p) ? 1 : 0; if (OTHER.has(p)) on = 1 - firstOnly * (1 - unionOn);
+    e.children[0].style.background = colour(p); e.children[0].style.opacity = on; e.children[1].style.color = on > .5 ? "#06121f" : "";
+    e.style.zIndex = on > .5 ? 2 : 1;
+  }));
+  { const u = out(span(t, T.first + .15, .35)); move(column, X0 - 4, Y0 - 6); column.style.zIndex = 3; show(column, u * (1 - leave)) }
+  D.models.forEach((m, k) => {
+    const a = out(span(t, T.first + .45 + k * .09, .25)), b = out(span(t, T.union + .3 + k * .09, .25));
+    [miss[k], hit[k]].forEach((e) => move(e, X0 - 52, Y0 + k * PY + 9));
+    show(miss[k], a * (m.hit_union ? 1 - b : 1) * (1 - leave)); show(hit[k], (m.hit_union ? b : 0) * (1 - leave));
+  });
+  { const u = out(span(t, T.first, .3)) * (1 - leave); move(segLabel, 40, 552); show(segLabel, u); move(seg, 258, 538); show(seg, u);
+    [...seg.children].forEach((s, i) => { const v = i === 0 ? 1 - unionOn : i === 1 ? unionOn : 0; s.style.background = v > .5 ? (i ? "var(--other)" : "var(--first)") : ""; s.style.color = v > .5 ? "#06121f" : "" });
+    tally.forEach((e, i) => { e.style.left = "auto"; e.style.right = "40px"; move(e, 0, 547); show(e, (i ? out(span(t, T.union + .75, .3)) : out(span(t, T.first + .9, .3)) * (t < T.union + .3 ? 1 : 0)) * (1 - leave)) });
+    move(rare, 40, 612); show(rare, out(span(t, T.union + 1.2, .4)) * (1 - leave)) }
+
+  // the scores
+  const c = out(span(t, T.chart + .25, .35)), fin = ease(span(t, T.verdict, .4));
+  axes.forEach(([a, l, v]) => { move(a, CX(v), 126); show(a, c); move(l, CX(v) - 30, 414); show(l, c) });
+  chart.forEach(({ m, bar, d0, d1, n }, k) => {
+    const u = ease(span(t, T.move + k * .1, .9)), x0 = CX(m.first), x = CX(mix(m.first, m.union, u));
+    bar.style.width = Math.max(0, x - x0) + "px"; move(bar, x0, CY(k) - 3); show(bar, c * dimRow(k));
+    move(d0, x0 - 10, CY(k) - 10); show(d0, c * dimRow(k)); move(d1, x - 10, CY(k) - 10); show(d1, (u > 0 ? 1 : 0) * dimRow(k));
+    n.style.left = "auto"; n.style.right = "40px"; move(n, 0, CY(k) - 11); show(n, out(span(t, T.move + .6 + k * .1, .3)) * dimRow(k));
+  });
+  verdicts.forEach((e, k) => { const u = out(span(t, T.verdict + .15 + k * .55, .4)); move(e, k ? 654 : 40, mix(482, 470, u)); show(e, u) });
+  { const u = between(t, T.chart + .4, T.verdict + .1); move(key, 40, 482); show(key, u); }
+  { const u = between(t, T.move + .9, T.verdict + .1); move(gains, 40, 536); show(gains, u); }
+  { const u = out(span(t, T.verdict + 1.2, .4)); move(honest, 40, 612); show(honest, u) }
+  { const u = between(t, T.sort + 1.1, T.first + .1); move(legend, 40, 552); show(legend, u) }
+
+  end.style.zIndex = 9; show(end, ease(span(t, T.end, .25))); [...end.children].forEach((c) => { c.style.opacity = out(span(t, T.end + .22, .35)) });
+  if (poster) heads.forEach(([h, s], i) => { const v = i === 4 ? 1 : 0; show(h, v); show(s, v); if (v) { h.innerHTML = `By <span class=first>one annotator</span>, all five models miss. By <span class=other>all</span>, four are right.` } });
+}
+render(0);
+</script>
+</html>
