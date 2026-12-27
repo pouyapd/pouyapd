@@ -12,27 +12,43 @@
 
 **Applied AI Engineer | LLMs, RAG & Trustworthy AI.** I build AI systems and test when their outputs can be trusted: where they fail, why they fail, and whether a change really helps on held-out data. I apply this to RAG and LLM applications, where answers should be traceable to supporting evidence, and to robot navigation, where the output of a learned model must be safe to act on. My code comes with tests, CI and stated limits.
 
+<h2 align="center">DocStress | Stress-Testing Document Question-Answering Systems</h2>
+
+<p align="center">DocStress tests a document question answering (RAG) system by editing its documents in controlled ways.</p>
+
 <p align="center">
 <a href="https://pouyapd.github.io/DocStress/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/v2/showcase/docstress-showcase.png"><img src="assets/v2/showcase/docstress-showcase.gif" width="100%" alt="DocStress in 16 seconds. A question-answering system is tested on a fictional employee handbook. The documents are edited in controlled ways and 208 tests run. The built-in naive baseline passes all 9 original questions but fails 23 of 95 after the edits. One failure is opened: the rule changed to 60 days, the answer still says 30. It is traced to the answer stage, replayed, and shrunk to a minimal example."></picture></a>
-<br>
-<b>DocStress | Stress-testing document question-answering systems</b>
-<br>
+</p>
+
+<p align="center">
 <a href="https://pouyapd.github.io/DocStress/"><b>Open the live demo</b></a> · <a href="https://github.com/pouyapd/DocStress">Repository</a> · <a href="https://github.com/pouyapd/pouyapd/raw/main/assets/v2/showcase/docstress-showcase.mp4">Download&nbsp;video&nbsp;(1080p&nbsp;MP4)</a>
 <br>
 <sub>A real run from the live app, sped up: 208 tests on fictional documents. The system that fails here is the built-in naive baseline.</sub>
 </p>
 
+<br>
+
+---
+
+<br>
+
+<h2 align="center">TrustRAG | Evidence-Level Retrieval Evaluation</h2>
+
+<p align="center">A research evaluation framework: how much do retrieval scores depend on whose evidence counts?</p>
+
 <p align="center">
 <a href="https://github.com/pouyapd/TrustRAG"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/v2/showcase/trustrag-showcase.png"><img src="assets/v2/showcase/trustrag-showcase.gif" width="100%" alt="TrustRAG in 25 seconds. One real question and its document, cut into 16 passages. Five annotators mark two different passages, and both answer the question. Five retrieval models rank all passages. Judged by the first annotator, all five models miss at rank 1; judged by every annotator, four are right. Across 1,278 questions, hit@1 rises by 5.6 to 9.1 points for the same rankings, and the lead of MiniLM-L6 over BM25 changes from 2.2 points, not significant, to 5.0 points, significant."></picture></a>
-<br>
-<b>TrustRAG | Evidence-level evaluation of retrieval for RAG</b>
-<br>
-A research evaluation framework: how much do retrieval scores depend on whose evidence counts?
-<br>
+</p>
+
+<p align="center">
 <a href="https://github.com/pouyapd/TrustRAG"><b>Repository</b></a> · <a href="https://github.com/pouyapd/TrustRAG/blob/main/studies/reference_sensitivity_2026-11/README.md">Study documentation</a> · <a href="https://github.com/pouyapd/TrustRAG#reproduce-the-results">Reproduce the results</a> · <a href="https://github.com/pouyapd/pouyapd/raw/main/assets/v2/showcase/trustrag-showcase.mp4">Download&nbsp;video&nbsp;(1080p&nbsp;MP4)</a>
 <br>
 <sub>One real question, chosen to show the effect, then the scores for all 1,278 questions of the Natural Questions sample. <a href="tools/render_trustrag_showcase.py">Drawn from the public results</a> of 28 November 2026. Question and quotes: Natural Questions and Wikipedia, CC BY-SA 3.0.</sub>
 </p>
+
+<br>
+
+---
 
 **MSc in Computer Engineering (Artificial Intelligence curriculum), University of Genoa, July 2026.** My MSc thesis research was carried out in collaboration with **CNR-IEIIT** within the EU Horizon Europe project [REXASI-PRO](https://cordis.europa.eu/project/id/101070028). I evaluated five pretrained neural trajectory predictors for smart-wheelchair navigation, analysed where they fail, and described the failure regions as interpretable rules that could support safer decisions.
 
