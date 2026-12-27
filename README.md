@@ -4,10 +4,10 @@
 </picture>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/pouya-bathaei-pourmand-021654325/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Pouya%20Bathaei%20Pourmand-0a66c2?style=flat-square&logo=linkedin&logoColor=white"></a>
-  <a href="mailto:pouyapd68@gmail.com"><img alt="Email" src="https://img.shields.io/badge/email-pouyapd68%40gmail.com-0a1330?style=flat-square&logo=gmail&logoColor=5ee7ff"></a>
-  <a href="https://pouyapd.github.io/DocStress/"><img alt="DocStress browser demo" src="https://img.shields.io/badge/demo-DocStress-2ea043?style=flat-square"></a>
-  <a href="https://doi.org/10.5281/zenodo.19513187"><img alt="Preprint DOI" src="https://img.shields.io/badge/preprint-10.5281%2Fzenodo.19513187-1d3461?style=flat-square"></a>
+  <a href="https://www.linkedin.com/in/pouya-bathaei-pourmand-021654325/"><img alt="LinkedIn" height="20" src="assets/v2/badges/linkedin.svg"></a>
+  <a href="mailto:pouyapd68@gmail.com"><img alt="Email" height="20" src="assets/v2/badges/email.svg"></a>
+  <a href="https://pouyapd.github.io/DocStress/"><img alt="DocStress browser demo" height="20" src="assets/v2/badges/demo.svg"></a>
+  <a href="https://doi.org/10.5281/zenodo.19513187"><img alt="Preprint DOI" height="20" src="assets/v2/badges/preprint.svg"></a>
 </p>
 
 **Applied AI Engineer | LLMs, RAG & Trustworthy AI.** I build AI systems and test when their outputs can be trusted: where they fail, why they fail, and whether a change really helps on held-out data. I apply this to RAG and LLM applications, where answers should be traceable to supporting evidence, and to robot navigation, where the output of a learned model must be safe to act on. My code comes with tests, CI and stated limits.
