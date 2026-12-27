@@ -27,11 +27,11 @@
 <br>
 <b>TrustRAG | Evidence-level evaluation of retrieval for RAG</b>
 <br>
-A research evaluation framework: how much do retrieval scores and model comparisons depend on whose evidence counts?
+A research evaluation framework: how much do retrieval scores depend on whose evidence counts?
 <br>
 <a href="https://github.com/pouyapd/TrustRAG"><b>Repository</b></a> · <a href="https://github.com/pouyapd/TrustRAG/blob/main/studies/reference_sensitivity_2026-11/README.md">Study documentation</a> · <a href="https://github.com/pouyapd/TrustRAG#reproduce-the-results">Reproduce the results</a> · <a href="https://github.com/pouyapd/pouyapd/raw/main/assets/v2/showcase/trustrag-showcase.mp4">Download&nbsp;video&nbsp;(1080p&nbsp;MP4)</a>
 <br>
-<sub>Real annotations and rankings of one question, chosen to show the effect, then the scores for all 1,278 questions of the Natural Questions sample, <a href="tools/render_trustrag_showcase.py">drawn from the public result files</a>. Everything shown is in the public release of 28 November 2026; the manuscript has been revised since then, and no result from that revision is shown. Question and quotes: Natural Questions and Wikipedia, CC BY-SA 3.0.</sub>
+<sub>One real question, chosen to show the effect, then the scores for all 1,278 questions of the Natural Questions sample. <a href="tools/render_trustrag_showcase.py">Drawn from the public results</a> of 28 November 2026; no result from the later manuscript revision is shown. Question and quotes: Natural Questions and Wikipedia, CC BY-SA 3.0.</sub>
 </p>
 
 **MSc in Computer Engineering (Artificial Intelligence curriculum), University of Genoa, July 2026.** My MSc thesis research was carried out in collaboration with **CNR-IEIIT** within the EU Horizon Europe project [REXASI-PRO](https://cordis.europa.eu/project/id/101070028). I evaluated five pretrained neural trajectory predictors for smart-wheelchair navigation, analysed where they fail, and described the failure regions as interpretable rules that could support safer decisions.
